@@ -1,9 +1,53 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>折线上的缺口</title><style>:root{--ink:#15354e;--bg:#edf1f8;--accent:#23519e}*{box-sizing:border-box}body{max-width:980px;margin:4vh auto;padding:0 4vw;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}h1{font-size:clamp(25px,4vw,36px);margin:18px 0 8px}header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{font-weight:bold;letter-spacing:1px;border-bottom:1px solid;padding-bottom:12px;font-size:13px}footer,nav{margin:16px 0}button,select{background:var(--ink);color:var(--bg);border:none;cursor:pointer;border-radius:10px;padding:10px 16px;font:inherit;font-weight:600}button:disabled{opacity:.42;cursor:default}input{min-width:0;accent-color:var(--accent);vertical-align:middle}svg,canvas{display:block;width:100%;border-radius:16px}button:focus-visible{outline:3px solid orange}button[aria-pressed=true]{background:var(--accent);color:var(--bg)}@media(max-width:620px){button,select{padding:10px 12px}body{font-size:14px}}
-body{max-width:890px}header{font-weight:750}h1{line-height:1.28}button,select{font-size:15px}p{margin:8px 0 16px}.box{padding:clamp(12px,3vw,26px);background:#ffffffa8;border-radius:20px;box-shadow:0 12px 30px #182a410b}summary{cursor:pointer}b{color:var(--accent)}#result{font-weight:700;font-size:clamp(17px,3vw,24px);margin:14px 0}#chart{margin:12px auto}label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}input[type=range]{width:100%;margin:12px 0;height:22px}.line{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid #4562;flex-wrap:wrap}.bar{height:13px;width:100%;background:#6274821a;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}svg text{font:18px system-ui;fill:var(--ink)}svg [tabindex]:focus{outline:3px solid orange}#detail{font-size:15px}small{opacity:.83}nav button{flex-grow:1}code{white-space:normal}</style><header><span>PAPER MARKET / 复权练习</span><button id="restart">复位</button></header><h1>折线上的缺口</h1><p>把虚构纸品行情拆分前后的价格画在一张图上，帮助学员区分拆分和下跌。</p><main class="box"><nav><button id="b0">原始单价</button><button id="b1">折算单价</button></nav><label>观察期<output id="val"></output><input id="s" type="range" min="1" max="6" value="4"></label><div id="result" aria-live="polite"></div><div id="chart"></div><div id="detail"></div></main><footer><small>仅为虚构数据教学演示，不接行情源。</small></footer><script>const data=[
-  40,
-  44,
-  48,
-  24,
-  27,
-  30
-];const $=s=>document.getElementById(s),txt=(id,s)=>$(id).textContent=s,out=(s)=>txt('result',s),html=s=>$('chart').innerHTML=s,bar=(n,m)=>'<div class="bar"><i style="width:'+Math.max(0,Math.min(100,n*100/Math.max(1,m)))+'%"></i></div>';function tabs(i){document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}$('restart').onclick=()=>location.reload();let adjust=0;function draw(){tabs(adjust);let a=data.map((p,i)=>adjust&&i<3?p/2:p),k=+$('s').value-1;txt('val','第 '+(k+1)+' 期');out('价格 '+a[k]+' · 环比 '+(k?((a[k]/a[k-1]-1)*100).toFixed(2)+'%':'无上期'));let pts=a.map((v,i)=>[40+94*i,260-v*4]);html('<svg viewBox="0 0 550 300"><path d="M'+pts[k][0]+' 30V265" stroke="#859aab" stroke-dasharray="6 6"/><polyline points="'+pts.join(' ')+'" fill="none" stroke="#365d87" stroke-width="4"/>'+pts.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(k==i?10:5)+'" fill="var(--accent)"/><text x="'+x+'" y="'+(y-18)+'" text-anchor="middle">'+a[i]+'</text><text x="'+x+'" y="285" text-anchor="middle">T'+(i+1)+'</text>').join('')+'</svg>');txt('detail','第四期开始，每一份拆为两份。')}$('b0').onclick=()=>{adjust=0;draw()};$('b1').onclick=()=>{adjust=1;draw()};$('s').oninput=draw;draw()</script></html>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>折线上的缺口</title><style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px 4vw;max-width:958px;background:#eff4f1;color:#193e3e;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{font-weight:bold;font-size:14px}h1{font-size:clamp(26px,4vw,36px);margin:18px 0 2px;letter-spacing:1px}p{margin:6px 0 14px}main{background:white;border-radius:20px;padding:clamp(14px,3vw,26px);box-shadow:0 12px 32px #1644420e}button{font:inherit;font-weight:600;background:#eff4f1;color:#194546;border:0;border-radius:10px;padding:10px 15px;cursor:pointer}button[aria-pressed=true]{color:white;background:#163e40}button:focus-visible,input:focus-visible{outline:3px solid #cf7028}#result{font-weight:750;font-size:clamp(19px,3vw,28px);margin:16px 0 0}#compare{color:#376363}svg{width:100%;display:block}input{max-width:100%;accent-color:#09635b}#s{width:100%;height:28px}label,small{font-size:14px}footer{margin-top:16px}#msg{display:block;color:#624720}#b0:before,#b1:before{content:"";display:inline-block;width:16px;vertical-align:middle;border-bottom:3px solid #e37645;margin-right:6px}#b1:before{border-bottom:3px dashed #35af9f}@media(max-width:550px){body{padding:14px 3vw}button{font-size:14px;padding:10px}#compare{font-size:14px}#result{font-size:18px}#chart text{font-size:18px}}
+</style>
+<header>纸市研究室　/　06 期 <button id="restart">复位</button></header>
+<h1>折线上的缺口</h1><p>第四期起，一份拆成两份。把前三期换成新单位，再判断价格有没有跌。</p>
+<main><nav><button id="b0">原始单价</button><button id="b1">折算单价</button></nav>
+<div id="result" aria-live="polite"></div><div id="compare"></div>
+<div id="chart"></div>
+<div class="row"><label for="s">查看期数</label><strong id="val"></strong></div>
+<input id="s" aria-label="期数" type="range" min="1" max="6" value="4">
+<small>橙色实线为原价，绿色虚线为折算价。第四期起两条线重合。圆环标出当前读数。</small></main>
+<footer><label>导入六期价格　<input id="file" type="file" accept=".json,application/json"></label>
+<small id="msg" role="status">当前为内置样例。可从本机选择 input.json，无需联网。</small></footer>
+<script>
+const $=id=>document.getElementById(id);
+let raw=[40,44,48,24,27,30],mode=0;
+function draw(){
+ const adj=raw.map((v,i)=>i<3?v/2:v),seq=mode?adj:raw,i=Number($('s').value)-1;
+ const top=Math.max(5,Math.ceil(Math.max(...raw)/5)*5);
+ const x=k=>58+k*94,y=v=>235-200*v/top;
+ for(let k=0;k<2;k++)$('b'+k).setAttribute('aria-pressed',mode===k);
+ const pct=i?((seq[i]-seq[i-1])/seq[i-1]*100).toFixed(2)+'%':'无上期';
+ $('result').textContent='价格 '+seq[i]+' · 环比 '+pct;
+ $('compare').textContent='第 '+(i+1)+' 期　原价 '+raw[i]+'　折算价 '+adj[i]+(i?'　上期同口径 '+seq[i-1]:'');
+ $('val').textContent='T'+(i+1)+' / 6';
+ let svg='<svg viewBox="0 0 572 280" role="img" aria-label="六期原始价格与折算价格趋势" font-size="16" fill="#355755">';
+ for(let k=0;k<=5;k++){
+  let v=top*k/5,h=y(v);
+  svg+='<path stroke="#d7e6e2" d="M50 '+h+'H548"/><text x="43" y="'+(h+5)+'" text-anchor="end">'+v+'</text>';
+ }
+ svg+='<path stroke="#637975" fill="none" d="M50 35V235H548"/><text x="12" y="21">单价</text><path stroke="#8c9e94" stroke-dasharray="4 5" d="M293 26V235"/><text x="293" y="20" text-anchor="middle">拆分</text>';
+ svg+='<path id="cursor" stroke="#264b52" stroke-width="2" d="M'+x(i)+' 30V235"/>';
+ for(const [a,c,d] of [[raw,'#cb5020','none'],[adj,'#007366','9 5']]){
+  svg+='<polyline stroke="'+c+'" stroke-width="4" stroke-dasharray="'+d+'" fill="none" points="'+a.map((v,k)=>x(k)+','+y(v)).join(' ')+'"/>';
+  svg+=a.map((v,k)=>'<circle cx="'+x(k)+'" cy="'+y(v)+'" r="5" fill="'+c+'"/>').join('');
+ }
+ svg+='<circle id="spot" cx="'+x(i)+'" cy="'+y(seq[i])+'" r="10" stroke="#153c39" stroke-width="3" fill="none"/>';
+ $('chart').innerHTML=svg+raw.map((_,k)=>'<text x="'+x(k)+'" text-anchor="middle" y="263">T'+(k+1)+'</text>').join('')+'</svg>';
+}
+$('b0').onclick=()=>{mode=0;draw()};$('b1').onclick=()=>{mode=1;draw()};$('s').oninput=draw;
+$('restart').onclick=()=>location.reload();
+$('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{
+  if(f.size>10000)throw Error();
+  const a=JSON.parse(await f.text());
+  if(!Array.isArray(a)||a.length!==6||!a.every(v=>Number.isInteger(v)&&v>=1&&v<=999))throw Error();
+  raw=a;draw();$('msg').textContent='已导入六期价格，保留当前期数和口径。';
+ }catch{$('msg').textContent='导入失败，请选择含六个 1 至 999 整数的 JSON 数组。原数据未改变。'}
+ e.target.value='';
+};draw();
+</script></html>
